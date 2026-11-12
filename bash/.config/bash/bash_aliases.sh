@@ -29,6 +29,9 @@ alias tns="tmux new -s"
 alias tas="tmux a -t"
 alias tks="confirm tmux kill-session -t"
 
+alias h="herdr"
+alias has="herdr session attach"
+
 alias pythonheretoo='export PYTHONPATH=$PYTHONPATH:.' # Add current dir to path
 
 alias py="python"
