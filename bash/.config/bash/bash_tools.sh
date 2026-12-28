@@ -15,3 +15,8 @@ eval "$(zoxide init bash)"
 
 # zoxide fzf configuration
 export _ZO_FZF_OPTS='--height 40% --layout reverse --border top'
+
+# ordo: lets `ordo wt create/switch` cd into a worktree, and adds tab completion
+if command -v ordo >/dev/null; then
+  eval "$(ordo shell-init bash)"
+fi
