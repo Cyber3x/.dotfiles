@@ -15,33 +15,15 @@ stow */
 Stow refuses to overwrite existing files. Move them away first, or adopt them with `stow --adopt <package>`
 and review the result with `git diff`.
 
-Claude Code does not read `~/.agents/skills`, so link each shared skill:
+Shared skills live in `~/.agents/skills`. For an agent harness that doesn't read that folder, link each skill into the
+harness's own skills folder:
 
 ```sh
-mkdir -p ~/.claude/skills
-for skill in ~/.agents/skills/*/; do ln -sfn "../../.agents/skills/$(basename "$skill")" ~/.claude/skills/; done
+skills_dir=~/.config/<harness>/skills  # wherever the harness looks for skills
+mkdir -p "$skills_dir"
+for skill in ~/.agents/skills/*/; do ln -sfn "${skill%/}" "$skills_dir/"; done
 ```
 
-## Packages
+## Agents
 
-| Package | Contents |
-|---|---|
-| `agents` | Tool-agnostic agent config: global `AGENTS.md` and skills (`~/.agents`) |
-| `claude` | Claude Code settings and status line; `CLAUDE.md` links to `agents` |
-| `pi` | Pi settings, MCP servers, UI config; `AGENTS.md` links to `agents` |
-| `bash` | Bash config, split into `~/.config/bash/*.sh`, with per-host overrides in `hosts/<hostname>.sh` |
-| `bin` | Scripts in `~/.local/bin` |
-| `git` | Git config and global ignore |
-| `nvim`, `ideavim`, `ghostty`, `btop`, `herdr` | Editor, terminal and tool configs |
-
-## Not tracked
-
-Set these up by hand on a new machine:
-
-- `~/.gitconfig.local`: per-machine git overrides, e.g. `user.signingkey`
-- `bash/.config/bash/hosts/bogdan.sh`: work machine overrides, ignored on purpose
-- Pi credentials and state in `~/.pi/agent`: `auth.json`, `mcp-auth.json`, `models-store.json`, `trust.json`,
-  `sessions/`, `npm/`
-- herdr integration scripts, written by herdr's installer: `~/.claude/hooks/herdr-agent-state.sh`,
-  `~/.pi/agent/extensions/herdr-agent-state.ts`
-- `~/.claude/skills/synced`: managed by the Claude app
+- `agents`: my main config for LLMs, global and shared by every harness. Keep it lean.
