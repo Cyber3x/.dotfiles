@@ -1,3 +1,2 @@
 **/*.log
 bash/.config/bash/hosts/p14s.sh
-pi/.pi/agent/mcp.json
