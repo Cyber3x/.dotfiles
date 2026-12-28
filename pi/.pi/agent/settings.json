@@ -1,6 +1,6 @@
 {
   "lastChangelogVersion": "1.4.0",
-  "defaultProvider": "claude-bridge",
+  "defaultProvider": "switchboard",
   "defaultModel": "claude-opus-5-5",
   "defaultTools": [
     "+grep",
@@ -9,7 +9,6 @@
     "+codemode"
   ],
   "packages": [
-    "npm:pi-claude-bridge",
     "npm:pi-zentui"
   ],
   "skills": [
