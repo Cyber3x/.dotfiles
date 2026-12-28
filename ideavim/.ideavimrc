@@ -93,6 +93,7 @@ let g:WhichKeyDesc_goto_back = "<leader>gf Go Back"
 let g:WhichKeyDesc_git_commit = "<leader>gc Git commit"
 let g:WhichKeyDesc_git_status = "<leader>gs Git status"
 let g:WhichKeyDesc_git_branches = "<leader>gb Git branches"
+let g:WhichKeyDesc_git_blame = "<leader>ga Git blame"
 
 let g:WhichKeyDesc_errors = "<leader>e Error navigation"
 let g:WhichKeyDesc_errors_next = "<leader>en Next error"
@@ -202,6 +203,7 @@ nmap <leader>gf <Action>(Back)
 map <leader>gc <Action>(CheckinProject)
 map <leader>gs <Action>(ActivateVersionControlToolWindow)
 map <leader>gb <Action>(Git.Branches)
+map <leader>ga <Action>(Annotate)
 
 " Errors
 map <leader>en <Action>(ReSharperGotoNextErrorInSolution)
