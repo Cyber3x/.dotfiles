@@ -1,1 +1,31 @@
 onboarding = false
+
+# Default agent layout without the agent name line; every agent is pi.
+[ui.sidebar.agents]
+rows = [["state_icon", "machine", "workspace", "tab"]]
+
+# Herdr only ships Catppuccin Mocha and Latte, so recolour Mocha with the Frappé palette.
+# https://catppuccin.com/palette
+[theme]
+name = "catppuccin"
+
+[theme.custom]
+panel_bg = "#303446"
+active_row_bg = "#303446"
+sidebar_bg = "#292c3c"
+surface_dim = "#232634"
+selection_bg = "#414559"
+surface0 = "#414559"
+surface1 = "#51576d"
+overlay0 = "#737994"
+overlay1 = "#838ba7"
+subtext0 = "#a5adce"
+text = "#c6d0f5"
+accent = "#f4b8e4"
+mauve = "#ca9ee6"
+green = "#a6d189"
+yellow = "#e5c890"
+red = "#e78284"
+peach = "#ef9f76"
+blue = "#8caaee"
+teal = "#81c8be"
