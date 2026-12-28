@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "switchboard",
   "defaultModel": "claude-opus-5-5",
   "defaultTools": [
@@ -13,5 +13,9 @@
   ],
   "skills": [
     "~/.claude/skills/synced"
-  ]
+  ],
+  "hideThinkingBlock": false,
+  "markdown": {
+    "codeBlockIndent": ""
+  }
 }
