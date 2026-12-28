@@ -23,10 +23,14 @@
           "transparent": false
         },
         "minimalist": {
-          "formats": {
-            "bottomLeft": "$session_name$join_sep($git_branch)"
+          "variables": {
+            "pr": "neven/pr-ticket:pr",
+            "ticket": "neven/pr-ticket:ticket"
           },
-          "pathDisplay": "project",
+          "formats": {
+            "bottomLeft": "$session_name$join_sep($git_branch)$join_sep($pr)$join_sep($ticket)"
+          },
+          "pathDisplay": "full",
           "contextFormat": "percent-total",
           "contextGauge": false,
           "showSessionName": false,
@@ -47,7 +51,7 @@
     },
     "userMessages": {
       "enabled": true,
-      "style": "compact",
+      "style": "framed-copy-friendly",
       "colorSource": "theme",
       "styles": {
         "framed": {},
