@@ -19,7 +19,8 @@ notifyme() {
 }
 
 cdr() {
-  cd $(git rev-parse --show-toplevel)
+  local root
+  root=$(git rev-parse --show-toplevel) && cd "$root"
 }
 
 function gcp() {
@@ -80,9 +81,16 @@ mansearch() {
 
 #NOTE: override the default opening of nvim to stop me from opening file that don't exist
 nvim() {
+  local arg file
+  # An option's value (-c <cmd>) looks just like a file name, so only check calls without options.
+  for arg in "$@"; do
+    if [[ "$arg" == [-+]* ]]; then
+      command nvim "$@"
+      return
+    fi
+  done
   for file in "$@"; do
-    # only check if it's not an option (starts with -)
-    if [ "${file#-}" = "$file" ] && [ ! -e "$file" ]; then
+    if [ ! -e "$file" ]; then
       echo "nvim: $file does not exist" >&2
       return 1
     fi
