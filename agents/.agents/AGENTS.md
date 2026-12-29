@@ -4,6 +4,4 @@ agents in the commit or the commit message (no `Co-Authored-By` or "Generated wi
 how, so leave that out. When unsure whether a comment is needed, ask the user.
 - every commit message follows Conventional Commits. Before writing a commit message, read
   `~/.agents/conventional-commits.md` and follow it.
-- every PR title and description follows `~/.pi/agent/pull-request-style.md`. Read it before writing or editing
-  one.
 - every PR you open is the user's own: assign it to them with `gh pr create --assignee @me`.
