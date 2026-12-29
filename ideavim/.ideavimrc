@@ -206,8 +206,8 @@ map <leader>gb <Action>(Git.Branches)
 map <leader>ga <Action>(Annotate)
 
 " Errors
-map <leader>en <Action>(ReSharperGotoNextErrorInSolution)
-map <leader>ep <Action>(ReSharperGotoPrevErrorInSolution)
+map <leader>en <Action>(GotoNextError)
+map <leader>ep <Action>(GotoPreviousError)
 
 " Terminal
 nnoremap <leader>t :action ActivateTerminalToolWindow<CR>
